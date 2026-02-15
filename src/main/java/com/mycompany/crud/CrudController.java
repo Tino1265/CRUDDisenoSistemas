@@ -17,11 +17,12 @@ import java.util.logging.Logger;
  *
  * @author NEW OWNER
  */
-public class CrudController {
+public class CrudController implements Controller<Persona> {
 
   
     public CrudController(){}
-    public static ArrayList<Persona> GetAll() throws SQLException {
+    @Override
+    public ArrayList<Persona> GetAll() throws SQLException {
         ArrayList<Persona> personas = new ArrayList<>();
         personas.clear();
         Statement stmt = null;
@@ -76,7 +77,8 @@ public class CrudController {
         }
         return null;
     }
-    public static void crearPersona(String n, String dFull, String t){
+    @Override
+    public void crearPersona(String n, String dFull, String t){
         
         ConnectionDB k= new ConnectionDB();
         Connection j = k.conectarDB();
@@ -159,7 +161,8 @@ public class CrudController {
             }
         }
     }
-    public static void borrarPersona(int id){
+    @Override
+    public void borrarPersona(int id){
         String deleteDireccion = "delete from tiene_una where idpersona = ?";
         String deleteTelefonos = "delete from telefonos where personaid = ?";
         String deletePersona = "delete from personas where id = ?";
@@ -181,7 +184,8 @@ public class CrudController {
                         Logger.getLogger(InterfazPrincipal.class.getName()).log(Level.SEVERE, null, ex);
                     }
     }
-    public static void ActualizarPersona(int id,String nuevoNombre,String nuevaDirs, String nuevosTels){
+    @Override
+    public void ActualizarPersona(int id,String nuevoNombre,String nuevaDirs, String nuevosTels){
         String actNombre = "update personas set nombre=? where id=?;";
         String deleteDir = "delete from tiene_una where idPersona = ?";
         String buscarDirecciones = "select id from direcciones where direccion=?";

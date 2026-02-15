@@ -54,11 +54,12 @@ public class InterfazPrincipal implements Initializable {
     private TableColumn<Persona, Void> colAcciones;
     @FXML
     private TableColumn<Persona, String> colTelefonos;
+    private CrudController cont = new CrudController();
     private static ArrayList<Persona> personas = new ArrayList<>();
     @FXML
     private void switchToSecondary() throws IOException, SQLException {
         personas.clear();
-        personas.addAll(CrudController.GetAll());
+        personas.addAll(cont.GetAll());
         App.setRoot("secondary");
     }
     @FXML
@@ -80,7 +81,8 @@ public class InterfazPrincipal implements Initializable {
     }
     public void cargarDatos() {
         try {
-        List<Persona> lista = CrudController.GetAll(); 
+            
+        List<Persona> lista = cont.GetAll();
         if (lista != null) {
             ObservableList<Persona> data = FXCollections.observableArrayList(lista);
             tablaPersonas.setItems(data);
@@ -117,7 +119,7 @@ public class InterfazPrincipal implements Initializable {
                 btnEliminar.setOnAction(event -> {
                     Persona persona = getTableView().getItems().get(getIndex());
                     System.out.println("Eliminando ID: " + persona.getId());
-                    CrudController.borrarPersona(persona.getId());
+                    cont.borrarPersona(persona.getId());
                     cargarDatos();
                 });
             }
@@ -180,14 +182,14 @@ public class InterfazPrincipal implements Initializable {
         String n = nombreForm.getText();
         String dFull = DomForm.getText();
         String t = TelForm.getText();
-        CrudController.crearPersona(n, dFull, t);
+        cont.crearPersona(n, dFull, t);
         cargarDatos();
         nombreForm.setText("");
         TelForm.setText("");
         DomForm.setText("");
     }
     public void ActualizarPersona(int id,String nuevoNombre,String nuevaDirs, String nuevosTels){
-        CrudController.ActualizarPersona(id, nuevoNombre, nuevaDirs, nuevosTels);
+        cont.ActualizarPersona(id, nuevoNombre, nuevaDirs, nuevosTels);
         cargarDatos();
     }
 }
